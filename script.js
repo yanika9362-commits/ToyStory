@@ -1,8 +1,8 @@
 /* ========= EDIT ME ========= */
 const MUSIC_FILE = "music/song.mp3";
-const PAGE3_MESSAGE = "ตอนนี้ถ้าเธอได้มีโอกาสเปิดดู เค้าคงจะดีใจมากกกกกกกกกกกกกกก ยิ้มจนแก้มจะแตกแน่ๆ!!!!!!!\nขอบคุณที่คุยกับเค้ามาจนถึงตอนนี้นะคะ เธอน่ะน่ารักมากกกก ก ล้านตัววว อย่าไปน่ารักแบบนี้กับใครนะ เค้านะขี้หวงสุดๆๆ\n ดีใจที่ปีนี้มีเธอนะคะ แล้วก็อยากจะมีปีต่อๆไป แต่เค้าน่ะ ไม่ได้อยากเป็นแบบนี้อีกต่อไปแล้ว \n\nเพราะงั้นนนนนน!!!!!  ก็ไปหา Jeesi หน่อยมีอะไรจะถาม\n\nว่าแต่ตอนนี้เธอจะเขินเหมือนเค้ามั้ยนะ :P";
+const PAGE3_MESSAGE = "ตอนนี้ถ้าเธอได้มีโอกาสเปิดดู เค้าคงจะดีใจมากกกกกกกกกกกกกกก ยิ้มจนแก้มจะแตกแน่ๆ!!!!!!!\nขอบคุณที่คุยกับเค้ามาจนถึงตอนนี้นะคะ เธอน่ะน่ารักมากกกกกกกก ก ล้านตัววว อย่าไปน่ารักแบบนี้กับใครนะ เค้านะขี้หวงสุดๆๆๆๆๆๆๆ\n ดีใจที่ปีนี้มีเธอนะคะ แล้วก็อยากจะมีปีต่อๆไป แต่เค้าน่ะ ไม่ได้อยากเป็นแบบนี้อีกต่อไปแล้ว \n\nเพราะงั้นนนนนน!!!!!!!!!!!!  ก็ไปหา Jeesi หน่อยมีอะไรจะถาม แต่ตอนนี้เธอจะเขินเหมือนเค้ามั้ยนะ:P";
 const PROPOSAL_MESSAGE = "WILL YOU BE MY GIRLFRIEND?";
-const PAGE5_MESSAGE =  "เย้!!เป็นแฟนกันแล้วนะ\nเค้าน่ะจะตั้งใจรักเธออย่างดีเลย ขอบคุณที่ให้โอกาสงับ\nหลังจากนี้โตไปพร้อมกับเค้านะ กรี๊ดดเขินนจริง \nเลิฟฟยูวววววววคั๊บ\nหอมแก้มเค้าสองทีด้วย!!!";
+const PAGE5_MESSAGE =  "เย้!!เป็นแฟนกันแล้วนะ\nเค้าน่ะจะตั้งใจรักเธออย่างดีเลย👩‍❤️‍👩​ \n ขอบคุณที่ให้โอกาสงับ \n หลังจากนี้โตไปพร้อมกับเค้านะ \n กรี๊ดดเขินนจริง🫣​😚​ \nเลิฟฟยูวววววววคั๊บ\nหอมแก้มเค้าสองทีด้วย!!!😽​😘";
 const PAGE3_SPEED_MS = 50;        // ms per character (40-60)
 const PAGE4_DELAY_MS = 1500;      // wait before the question appears
 const PAGE4_CHAR_MS = 80;         // ms per letter of the question
@@ -155,18 +155,35 @@ function drop(list) {
   box.appendChild(s);
 }
 function enter5() {
-  $("#msg5").textContent = PAGE5_MESSAGE;
-  const box = $("#hearts"); box.replaceChildren();
-  for (let i = 0; i < 26; i++) {                       // celebration burst
-    const s = document.createElement("span"); s.className = "burst";
+  const msg = $("#msg5");
+  msg.style.opacity = "0";
+  msg.textContent = "";
+
+  const box = $("#hearts");
+  box.replaceChildren();
+
+  // รอ 3 วินาที แล้วแสดงข้อความ
+  later(() => {
+    msg.textContent = PAGE5_MESSAGE;
+    msg.style.transition = "opacity 1.5s ease";
+    msg.style.opacity = "1";
+  }, 3000);
+
+  // เอฟเฟกต์หัวใจและประกาย
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement("span");
+    s.className = "burst";
     s.textContent = ["💕", "✨", "💗", "✨", "💕"][i % 5];
-    const a = (i / 26) * Math.PI * 2, r = 25 + Math.random() * 30;
+    const a = (i / 26) * Math.PI * 2;
+    const r = 25 + Math.random() * 30;
     s.style.cssText = `--x:${Math.cos(a) * r}vmin;--y:${Math.sin(a) * r}vmin;font-size:${18 + Math.random() * 18}px`;
     s.addEventListener("animationend", () => s.remove());
     box.appendChild(s);
   }
-  every(() => drop(HEARTS), 280);
-  every(() => drop(SPARK), 600);
+
+  every(() => drop(HEARTS), 140);
+  every(() => drop(SPARK), 300);
+
 }
 const couple = $("#couple");
 couple.addEventListener("load", () => $(".photo").classList.add("has"));
